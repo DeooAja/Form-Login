@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Rahasia Buat Kamu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            /* Gambar Background Aesthetic dari Unsplash */
+            background: url('https://images.unsplash.com/photo-1516550893923-42d28e5677af?q=80&w=2072&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Efek Overlay agar gambar tidak terlalu terang dan tulisan terbaca */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.3); /* Gelapkan sedikit backgroundnya */
+            z-index: -1;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.15); /* Efek kaca transparan */
+            backdrop-filter: blur(15px); /* Membuat background di belakang form jadi blur */
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            position: relative;
+        }
+
+        h2 {
+            color: #fff;
+            margin-bottom: 25px;
+            font-weight: 600;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            color: #fff;
+            font-size: 13px;
+            margin-bottom: 5px;
+            margin-left: 5px;
+            font-weight: 400;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            outline: none;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            background: #fff;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Tombol warna gradasi ungu modern */
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            filter: brightness(1.1);
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>✨ Form Kenalan ✨</h2>
+        <form id="loginForm">
+            <div class="input-group">
+                <label>Siapa namamu?</label>
+                <input type="text" id="nama" placeholder="Ketik nama di sini..." required>
+            </div>
+            <div class="input-group">
+                <label>Umur berapa?</label>
+                <input type="number" id="umur" placeholder="Umur kamu..." required>
+            </div>
+            <div class="input-group">
+                <label>Kelas berapa?</label>
+                <input type="text" id="kelas" placeholder="Contoh: 12 RPL 1" required>
+            </div>
+            <div class="input-group">
+                <label>Alasan (isi yang jujur!):</label>
+                <textarea id="alasan" rows="3" placeholder="Ceritain alasannya..." required></textarea>
+            </div>
+            <button type="submit">Kirim Sekarang 🚀</button>
+        </form>
+        <p class="footer">DIBUAT OLEH DEO KHUSUS BUAT KAMU 😉</p>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nama = document.getElementById('nama').value;
+            const umur = document.getElementById('umur').value;
+            const kelas = document.getElementById('kelas').value;
+            const alasan = document.getElementById('alasan').value;
+
+            // Masukkan Nomor WA Kamu di sini (Gunakan kode negara 62)
+            const noWA = "62081913917796"; 
+
+            const pesan = `*DATA FORM KENALAN BARU*%0A%0A` +
+                          `👤 *Nama:* ${nama}%0A` +
+                          `🎂 *Umur:* ${umur} Tahun%0A` +
+                          `🏫 *Kelas:* ${kelas}%0A` +
+                          `📝 *Alasan:* ${alasan}`;
+
+            const urlWA = `https://api.whatsapp.com/send?phone=${noWA}&text=${pesan}`;
+            
+            window.open(urlWA, '_blank');
+        });
+    </script>
+</body>
+</html>
